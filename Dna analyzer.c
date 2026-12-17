@@ -1,22 +1,39 @@
-# DNA Sequence Analyzer using C
+#include <stdio.h>
+#include <string.h>
 
-## About
-A beginner-level bioinformatics project developed using C programming.
+int main() {
+    char dna[100];
+    int A=0, T=0, G=0, C=0;
+    int i, length;
 
-## Features
-- DNA sequence length calculation
-- Count of A, T, G and C
-- GC content percentage calculation
-- Invalid DNA character detection
+    printf("Enter DNA sequence: ");
+    scanf("%99s", dna);
 
-## Programming Language
-C
+    length = strlen(dna);
 
-## Learning Objectives
-- Practice loops and conditional statements
-- Understand DNA nucleotide composition
-- Apply programming to basic biological data analysis
+    for(i=0; i<length; i++) {
+        if(dna[i]=='A')
+            A++;
+        else if(dna[i]=='T')
+            T++;
+        else if(dna[i]=='G')
+            G++;
+        else if(dna[i]=='C')
+            C++;
+        else {
+            printf("Invalid DNA sequence!");
+            return 0;
+        }
+    }
 
-## Limitations
-This program analyses only sequences containing A, T, G and C.
-It is an educational project, not a clinical tool.
+    printf("\nLength = %d", length);
+    printf("\nA = %d", A);
+    printf("\nT = %d", T);
+    printf("\nG = %d", G);
+    printf("\nC = %d", C);
+
+    printf("\nGC Content = %.2f%%",
+           (float)(G+C)/length*100);
+
+    return 0;
+}
